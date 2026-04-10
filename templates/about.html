@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<title>About Us - Paradise Realtors</title>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <img src="{% static 'images/logo.png' %}" alt="Paradise Realtors">
+    
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul id="menuList">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'about' %}">About Us</a></li>
+      <li><a href="{% url 'rent' %}">Home for Rent</a></li>
+      <li><a href="{% url 'sale' %}">Home for Sale</a></li>
+      <li><a href="{% url 'plot' %}">Plot for Sale</a></li>
+      <li><a href="{% url 'contact' %}">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero" style="
+background: linear-gradient(rgba(10, 27, 46, 0.6),rgba(10, 27, 46, 0.6)),
+url('{% static 'images/background.png' %}');
+background-size:cover;
+background-position:center;
+">
+  <div style="padding: 20px;">
+    <h1>Welcome to Paradise Realtors – Your Gateway to Elegant & Peaceful Living</h1>
+  </div>
+</div>
+
+<section>
+  <div class="container split">
+    <div>
+      <h2>About Paradise Realtors</h2>
+      <p>
+      Paradise Realtors is a professional real estate consultancy based in Pune, offering reliable and transparent
+      property solutions for residential, commercial and investment requirements. We assist individuals, families,
+      investors and business owners in making confident and well-informed real estate decisions through verified
+      listings, strong local market knowledge and personalised guidance.
+      </p>
+
+      <p>
+      Our approach focuses on long-term value, clear communication and a seamless client experience. We believe
+      successful real estate outcomes are built on trust, accuracy and practical advice tailored to each client’s
+      needs.
+      </p>
+
+      <h3>Our Mission</h3>
+      <p>
+      Our mission is to simplify the real estate process by providing transparent, ethical and client-focused
+      services. We aim to ensure that every transaction is professionally handled, stress-free and aligned with
+      our clients’ long-term financial and lifestyle goals.
+      </p>
+
+      <h3>Our Services</h3>
+      <ul>
+        <li>Residential and commercial property transactions</li>
+        <li>Plot and land sales</li>
+        <li>Rental and leasing services</li>
+        <li>Real estate investment consulting</li>
+        <li>Property assistance and coordination support</li>
+      </ul>
+
+      <h3>Why Choose Paradise Realtors</h3>
+      <ul>
+        <li>Strong Pune market expertise and local area knowledge</li>
+        <li>Verified properties with transparent documentation support</li>
+        <li>No hidden charges and clear professional communication</li>
+        <li>Direct and reliable assistance without unnecessary intermediaries</li>
+        <li>Client-centric service with long-term relationship focus</li>
+      </ul>
+
+      <p>
+      <strong>Email:</strong> paradiserealtors.pune@gmail.com<br>
+      <strong>Phone:</strong> +91 9322076458<br>
+      <strong>Phone:</strong> +91 7385524046
+      </p>
+    </div>
+
+    <img src="{% static 'images/background.png' %}" alt="Paradise Realtors Property">
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div class="footer-col">
+      <img src="{% static 'images/logo.png' %}" class="footer-logo">
+      <p>
+        Paradise Realtors is a Pune based real-estate consultancy
+        helping clients buy, rent and invest in premium residential
+        and commercial properties.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="{% url 'rent' %}">Home for Rent</a></li>
+        <li><a href="{% url 'sale' %}">Home for Sale</a></li>
+        <li><a href="{% url 'plot' %}">Plot for Sale</a></li>
+        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li>Residential Properties</li>
+        <li>Commercial Properties</li>
+        <li>Plots & Land Deals</li>
+        <li>Rental & Leasing</li>
+        <li>Property Consulting</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Pune, Maharashtra</p>
+      <p>📞 +91 9322076458</p>
+      <p>📞 +91 7385524046</p>
+      <p>✉ paradiserealtors.pune@gmail.com</p>
+      <p>WhatsApp available</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Paradise Realtors – Pune
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("menuList");
+  menu.classList.toggle("show-menu");
+}
+</script>
+
+</body>
+</html>

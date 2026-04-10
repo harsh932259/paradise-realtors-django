@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<title>Contact Us - Paradise Realtors</title>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <img src="{% static 'images/logo.png' %}" alt="Paradise Realtors">
+    
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul id="menuList">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'about' %}">About Us</a></li>
+      <li><a href="{% url 'rent' %}">Home for Rent</a></li>
+      <li><a href="{% url 'sale' %}">Home for Sale</a></li>
+      <li><a href="{% url 'plot' %}">Plot for Sale</a></li>
+      <li><a href="{% url 'contact' %}">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero" style="
+background: linear-gradient(rgba(10, 27, 46, 0.6),rgba(10, 27, 46, 0.6)),
+url('{% static 'images/background.png' %}');
+background-size:cover;
+background-position:center;
+">
+  <h1>Contact Paradise Realtors</h1>
+</div>
+
+<section>
+  <div class="container split">
+
+    <div>
+      <form onsubmit="sendWA(event)">
+        <input id="n" placeholder="Name" required>
+        <input id="p" placeholder="Phone" required>
+        <textarea id="m" placeholder="Message" rows="5"></textarea>
+        <button type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+
+    <div>
+      <h3>Contact Info</h3>
+      <p style="margin-top: 15px;"><strong>Email:</strong> paradiserealtors.pune@gmail.com</p>
+      <p><strong>Phone:</strong> +91 9322076458</p>
+      <p><strong>Location:</strong> Pune, Maharashtra</p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+
+    <div class="footer-col">
+      <img src="{% static 'images/logo.png' %}" class="footer-logo">
+      <p>
+        Paradise Realtors is a Pune based real-estate consultancy
+        helping clients buy, rent and invest in premium residential
+        and commercial properties.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="{% url 'rent' %}">Home for Rent</a></li>
+        <li><a href="{% url 'sale' %}">Home for Sale</a></li>
+        <li><a href="{% url 'plot' %}">Plot for Sale</a></li>
+        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li>Residential Properties</li>
+        <li>Commercial Properties</li>
+        <li>Plots & Land Deals</li>
+        <li>Rental & Leasing</li>
+        <li>Property Consulting</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Pune, Maharashtra</p>
+      <p>📞 +91 9322076458</p>
+      <p>📞 +91 7385524046</p>
+      <p>✉ paradiserealtors.pune@gmail.com</p>
+      <p>WhatsApp available</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Paradise Realtors – Pune
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("menuList");
+  menu.classList.toggle("show-menu");
+}
+
+function sendWA(e){
+  e.preventDefault();
+
+  const name = document.getElementById("n").value;
+  const phone = document.getElementById("p").value;
+  const msg = document.getElementById("m").value;
+
+  const text =
+    "Name: " + name +
+    "%0APhone: " + phone +
+    "%0AMessage: " + msg;
+
+  const url = "https://wa.me/+919322076458?text=" + text;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ property.title }} | Paradise Realtors</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <img src="{% static 'images/logo.png' %}" alt="Paradise Realtors">
+    
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul id="menuList">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'about' %}">About Us</a></li>
+      <li><a href="{% url 'rent' %}">Home for Rent</a></li>
+      <li><a href="{% url 'sale' %}">Home for Sale</a></li>
+      <li><a href="{% url 'plot' %}">Plot for Sale</a></li>
+      <li><a href="{% url 'contact' %}">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero" style="
+background: linear-gradient(rgba(10,27,46,.55),rgba(10,27,46,.55)),
+url('{% static 'images/background.png' %}');
+background-size:cover;
+background-position:center;
+">
+  <h1>{{ property.title }}</h1>
+</div>
+
+<section>
+  <div class="container split">
+    <div>
+      <h2>Property Details</h2>
+      <p><strong>Location:</strong> {{ property.location }}</p>
+      <p><strong>Price:</strong> ₹{{ property.price }}</p>
+      
+      <p><strong>Configuration:</strong> 
+        {% if property.is_plot %}
+          Plot / Land
+        {% else %}
+          {{ property.bedrooms }} BHK | {{ property.bathrooms }} Bath
+        {% endif %}
+      </p>
+
+      <br>
+      <h3>Description</h3>
+      <p>{{ property.description }}</p>
+      <br>
+
+      <a href="https://wa.me/919322076458?text=I am interested in {{ property.title }} in {{ property.location }}"
+      class="details-btn" target="_blank">
+      Enquire on WhatsApp
+      </a>
+    </div>
+
+    <div>
+      <div class="detail-slider">
+        
+        <div class="detail-slides">
+          {% if property.image %}
+            <img src="{{ property.image.url }}" class="active" alt="Image 1">
+          {% else %}
+            <img src="{% static 'images/sale1-1.jpeg' %}" class="active" alt="Default Image">
+          {% endif %}
+          
+          {% if property.image2 %}
+            <img src="{{ property.image2.url }}" alt="Image 2">
+          {% endif %}
+          
+          {% if property.image3 %}
+            <img src="{{ property.image3.url }}" alt="Image 3">
+          {% endif %}
+          
+          {% if property.image4 %}
+            <img src="{{ property.image4.url }}" alt="Image 4">
+          {% endif %}
+          
+          {% if property.image5 %}
+            <img src="{{ property.image5.url }}" alt="Image 5">
+          {% endif %}
+        </div>
+        
+        <button class="slide-btn prev" onclick="changeSlide(-1,this)">‹</button>
+        <button class="slide-btn next" onclick="changeSlide(1,this)">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div class="footer-col">
+      <img src="{% static 'images/logo.png' %}" class="footer-logo">
+      <p>Paradise Realtors is a Pune based real-estate consultancy.</p>
+    </div>
+    
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="{% url 'rent' %}">Home for Rent</a></li>
+        <li><a href="{% url 'sale' %}">Home for Sale</a></li>
+        <li><a href="{% url 'plot' %}">Plot for Sale</a></li>
+        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Pune, Maharashtra</p>
+      <p>📞 +91 9322076458</p>
+      <p>✉ paradiserealtors.pune@gmail.com</p>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    © 2026 Paradise Realtors – Pune
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("menuList");
+  menu.classList.toggle("show-menu");
+}
+
+function changeSlide(step, btn){
+  const slider = btn.closest(".detail-slider");
+  const slides = slider.querySelectorAll(".detail-slides img");
+  
+  // If there's only 1 image or less, don't try to slide
+  if (slides.length <= 1) return;
+  
+  let index = 0;
+  slides.forEach((img, i) => {
+    if(img.classList.contains("active")){ index = i; }
+    img.classList.remove("active");
+  });
+  
+  index = index + step;
+  if(index < 0) index = slides.length - 1;
+  if(index >= slides.length) index = 0;
+  
+  slides[index].classList.add("active");
+}
+</script>
+
+</body>
+</html>
